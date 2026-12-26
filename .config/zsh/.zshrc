@@ -1,4 +1,13 @@
 # ==============================================================================
+# Runtime Directories
+# ==============================================================================
+
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+
+mkdir -p "$HOME/.local/bin"
+mkdir -p "$XDG_CACHE_HOME/zsh"
+
+# ==============================================================================
 # Prompt & Basic Settings
 # ==============================================================================
 
@@ -47,12 +56,11 @@ zstyle ':completion:*' menu select
 # Automatically update completion cache for new commands
 zstyle ':completion:*' rehash true
 
-ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump"
 
 # Initialize completion dump if missing or older than 24 hours
 if [[ -n ${ZSH_COMPDUMP}(#qN.mh+24) || ! -f "$ZSH_COMPDUMP" ]]; then
   compinit -d "$ZSH_COMPDUMP"
-  touch "$ZSH_COMPDUMP"
 else
   compinit -C -d "$ZSH_COMPDUMP"
 fi
@@ -189,7 +197,6 @@ bindkey -M visual 'y' zsh-vi-yank-wl
 # Fast fzf integration initialization via cache
 _fzf_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/fzf_init.zsh"
 if [[ ! -f "$_fzf_cache" ]]; then
-  mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
   fzf --zsh > "$_fzf_cache" 2>/dev/null
 fi
 source "$_fzf_cache"
