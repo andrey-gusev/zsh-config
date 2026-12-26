@@ -194,19 +194,26 @@ bindkey -M visual 'y' zsh-vi-yank-wl
 # Integrations & Plugins
 # ==============================================================================
 
-# Fast fzf integration initialization via cache
+# fzf integration
 _fzf_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/fzf_init.zsh"
-if [[ ! -f "$_fzf_cache" ]]; then
+
+if [[ ! -s "$_fzf_cache" ]]; then
+  mkdir -p "${_fzf_cache:h}"
   fzf --zsh > "$_fzf_cache" 2>/dev/null
 fi
-source "$_fzf_cache"
+
+[[ -s "$_fzf_cache" ]] && source "$_fzf_cache"
 
 # Patch fzf history widget to re-read history file
-functions[_fzf_history_orig]=$functions[fzf-history-widget]
-fzf-history-widget() {
-  fc -R
-  _fzf_history_orig "$@"
-}
+# Refresh history before fzf search
+if (( $+functions[fzf-history-widget] )); then
+  functions[_fzf_history_orig]=$functions[fzf-history-widget]
+
+  fzf-history-widget() {
+    fc -RI
+    _fzf_history_orig "$@"
+  }
+fi
 
 # External Zsh plugins
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -220,8 +227,8 @@ bindkey -M viins '^[l' forward-word
 # ==============================================================================
 
 # Auto-compile .zshrc
-if [[ ~/.zshrc -nt ~/.zshrc.zwc ]]; then
-  zcompile ~/.zshrc
+if [[ ~/.config/zsh/.zshrc -nt ~/.config/zsh/.zshrc.zwc ]]; then
+  zcompile ~/.config/zsh/.zshrc
 fi
 
 # Auto-compile zcompdump
