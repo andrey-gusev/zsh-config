@@ -216,8 +216,32 @@ if (( $+functions[fzf-history-widget] )); then
 fi
 
 # External Zsh plugins
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# zsh-autosuggestions
+for plugin in \
+    /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
+do
+    if [[ -f "$plugin" ]]; then
+        source "$plugin"
+        break
+    fi
+done
+
+# zsh-syntax-highlighting (must be loaded last)
+for plugin in \
+    /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+do
+    if [[ -f "$plugin" ]]; then
+        source "$plugin"
+        break
+    fi
+done
 
 bindkey -M viins '^[ ' autosuggest-accept
 bindkey -M viins '^[l' forward-word
