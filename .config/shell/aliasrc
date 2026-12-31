@@ -28,6 +28,7 @@ alias \
   cfws="chezmoi edit ~/.config/waybar/style.css" \
   sc="chezmoi edit ~/.local/bin/" \
   cha="cha -V" \
+  newfile='nvim "$(date +\%d.\%m.\%Y_\%H:\%M:\%S).txt"' \
   g="git" \
   lg="lazygit" \
   ga="git add" \
