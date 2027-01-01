@@ -12,7 +12,7 @@ mkdir -p "$XDG_CACHE_HOME/zsh"
 # ==============================================================================
 
 autoload -U colors && colors
-PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%m %{$fg[magenta]%}%~%{$fg[red]%}]%{$reset_color%}$%b "
+PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%m %{$fg[magenta]%}%1~%{$fg[red]%}]%{$reset_color%}$%b "
 # [ -f ~/.cache/wal/sequences ] && cat ~/.cache/wal/sequences
 
 setopt autocd              # Change directory without using 'cd'
